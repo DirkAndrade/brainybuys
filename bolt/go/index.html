@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bolt Knows</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f1115;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#ffd21f}</style></head>
+<body><p id="t">Opening Amazon… <a id="a" href="https://www.amazon.com/">Continue</a></p>
+<script>
+// Laender-Weiterleitung ohne Server: Land aus der Zeitzone des Geraets (kein Fremddienst, keine Daten nach aussen).
+var SHOPS={com:['https://www.amazon.com','08150c2-20'],de:['https://www.amazon.de','08151-21'],fr:['https://www.amazon.fr','0815032-21'],couk:['https://www.amazon.co.uk','0815103-21'],es:['https://www.amazon.es','081510a-21']};
+var ZONE={'Europe/Berlin':'de','Europe/Busingen':'de','Europe/Vienna':'de','Europe/Zurich':'de','Europe/Vaduz':'de','Europe/Luxembourg':'de',
+'Europe/Paris':'fr','Europe/Brussels':'fr','Europe/Monaco':'fr',
+'Europe/London':'couk','Europe/Dublin':'couk','Europe/Belfast':'couk','Europe/Jersey':'couk','Europe/Guernsey':'couk','Europe/Isle_of_Man':'couk',
+'Europe/Madrid':'es','Africa/Ceuta':'es','Atlantic/Canary':'es','Europe/Lisbon':'es','Atlantic/Madeira':'es','Atlantic/Azores':'es','Europe/Andorra':'es'};
+var q=new URLSearchParams(location.search),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var shop=SHOPS[q.get('shop')]?q.get('shop'):(ZONE[tz]||'com');
+var k=(q.get('k')||'').replace(/[^\w .\-]/g,'').trim().slice(0,80);
+var ziel=k?SHOPS[shop][0]+'/s?k='+encodeURIComponent(k).replace(/%20/g,'+')+'&tag='+SHOPS[shop][1]:'../';
+document.getElementById('a').href=ziel; location.replace(ziel);
+</script></body></html>
